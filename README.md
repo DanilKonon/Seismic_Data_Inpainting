@@ -7,7 +7,7 @@ TODO: добавить ссылку на исходный сет
 Описание подхода к решению:
 
 1. Были нарезаны данные из исходного куба ([dataset_slicing.ipynb](https://github.com/DanilKonon/Seismic_Data_Inpainting/blob/main/dataset_slicing.ipynb))
-2. Был натренирован автоенкодер ([for_autoencdoer.ipynb](https://github.com/DanilKonon/Seismic_Data_Inpainting/blob/main/for_autoencoder.ipynb) )
+2. Был натренирован автоенкодер ([for_autoencoder.ipynb](https://github.com/DanilKonon/Seismic_Data_Inpainting/blob/main/for_autoencoder.ipynb))
 3. Ну и в конце был натренирован Unet с perceptual и style лоссами, которые были вычислены с помощью прзнаковых карт автоенкодера. Для удобства постановки экспериментов код для тренировки финальной модели можно задать с помощью конфиг-файла. Пример [такого файла](https://github.com/DanilKonon/Seismic_Data_Inpainting/blob/main/example.json). 
 
 Команда для запуска обучения из конфиг-файла:

@@ -23,7 +23,7 @@ from tensorflow.keras.layers import Dense, Flatten, MaxPooling2D, BatchNormaliza
 from tensorflow.keras.regularizers import l2
 from adamp_tf import AdamP
 from sgdp_tf import SGDP
-from collections import Callable
+from collections.abc import Callable
 import time
 from tensorflow.keras import backend as K
 
@@ -31,10 +31,15 @@ from tensorflow.keras import backend as K
 config = ConfigProto()
 config.gpu_options.allow_growth = True
 session = InteractiveSession(config=config)
-tf.test.is_gpu_available()
-tf.config.list_physical_devices('GPU')
 
-tf.keras.mixed_precision.experimental.set_policy('mixed_float16')
+# Configure GPU memory growth
+gpus = tf.config.list_physical_devices('GPU')
+if gpus:
+    for gpu in gpus:
+        tf.config.experimental.set_memory_growth(gpu, True)
+
+# Set mixed precision policy (updated API)
+tf.keras.mixed_precision.set_global_policy('mixed_float16')
 
 from skimage.transform import resize
 import albumentations as A
