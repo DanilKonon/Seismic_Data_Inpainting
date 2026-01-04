@@ -36,10 +36,10 @@ class SGDP(optimizer_v2.OptimizerV2):
 
         self._set_hyper("momentum", momentum)
         self._set_hyper("dampening", dampening)
-        self._set_hyper("epsilon", epsilon)
         self._set_hyper("delta", delta)
         self._set_hyper("wd_ratio", wd_ratio)
 
+        self.epsilon = epsilon
         self.nesterov = nesterov
         self.weight_decay = weight_decay
 
@@ -199,6 +199,6 @@ class SGDP(optimizer_v2.OptimizerV2):
             'wd_ratio': self._serialize_hyperparameter('wd_ratio'),
             'epsilon': self.epsilon,
             'weight_decay': self.weight_decay,
-            "nesterov": self.nesterov,
+            'nesterov': self.nesterov,
         })
         return config
